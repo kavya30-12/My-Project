@@ -1,0 +1,56 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <title>JSON Survey Form</title>
+    <style>
+        body{font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 30px;  padding: 20px;}
+        input, select, textarea {width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #ccc; border-radius: 4px;}
+        pre {background-color: #e8e8e8; padding: 10px; border-radius: 4px; }
+    </style>
+ </head>
+ <body>
+    <h2>Course Feedback Survey</h2>
+    <form id="surveyForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <select name="course" required>
+            <option value="" disabled selected>Select Course</option>
+            <option value="cse-AI">CSE-AI</option>
+            <option value="cse">CSE</option>
+            <option value="EEE">EEE</option>
+            <option value="DS">DS</option>
+            <option value="Mechanical Engineering">Mechanical Engineering</option>
+            <option value="Civil Engineering">Civil Engineering</option>
+            <option value="AI&DS">AI&DS</option>
+        </select>
+        <textarea name="feedback" placeholder="Your Feedback" required></textarea>
+        <button type="submit">Submit Feedback</button>  
+    </form>
+    <h3>Submitted Feedback:</h3>
+    <pre id="output"></pre>
+    <script>
+        const displayData =()=>{
+            const  data=JSON.parse(localStorage.getItem('feedbackData')) || [];
+            document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+        };
+        document.getElementById('surveyForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => data[key] = value);
+            document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+        });
+        const existingData = JSON.parse(localStorage.getItem('feedbackData')) || [];
+        document.getElementById('surveyForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => data[key] = value);
+            existingData.push(data);
+            localStorage.setItem('feedbackData', JSON.stringify(existingData));
+            displayData();
+        });
+        displayData();
+    </script>
+ </body>
+ </html>
